@@ -19,7 +19,11 @@
     "test:e2e": "node --test \"test/e2e/*.test.js\"",
     "mutation": "stryker run",
     "prepare": "husky",
-    "format:check": "prettier --check \"**/*.{js,mjs,json,html,css,md}\""
+    "format:check": "prettier --check \"**/*.{js,mjs,json,html,css,md}\"",
+    "db:migrate:schema": "node scripts/migrate.js schema",
+    "db:migrate:data": "node scripts/migrate.js data",
+    "db:indexes": "node scripts/indexes.js",
+    "db:seed": "node scripts/seed-mongo.js"
   },
   "repository": {
     "type": "git",

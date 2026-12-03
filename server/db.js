@@ -1,5 +1,6 @@
 const { MongoClient } = require('mongodb');
 const logger = require('./logger');
+const { ensureIndexes } = require('./indexes');
 
 // URL для локальної БД; у реальному проєкті — із process.env.MONGO_URI.
 const uri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017';
@@ -14,20 +15,6 @@ let transactions = false;
 // Без credentials у логах.
 const safeUri = () => uri.replace(/\/\/[^@/]*@/, '//***@');
 
-async function ensureIndexes(db) {
-  await db.collection('users').createIndex({ email: 1 }, { unique: true });
-  await db.collection('carts').createIndex({ userId: 1 }, { unique: true });
-  await db.collection('wishlists').createIndex({ userId: 1 }, { unique: true });
-  await db.collection('orders').createIndex({ userId: 1, createdAt: -1 });
-  // Ідемпотентність: один ключ — одне замовлення користувача (лише для замовлень із ключем).
-  await db
-    .collection('orders')
-    .createIndex(
-      { userId: 1, idempotencyKey: 1 },
-      { unique: true, partialFilterExpression: { idempotencyKey: { $type: 'string' } } }
-    );
-}
-
 /**
  * Явна ініціалізація на старті (fail-fast): підключення + ping + визначення, чи підтримуються
  * транзакції (replica set / mongos). Кидає помилку — процес завершує server.js з кодом 1.
@@ -39,7 +26,8 @@ async function initDb({ dbName = defaultDbName } = {}) {
   await dbInstance.command({ ping: 1 });
   const hello = await dbInstance.command({ hello: 1 });
   transactions = Boolean(hello.setName) || hello.msg === 'isdbgrid';
-  await ensureIndexes(dbInstance);
+  // DB_INDEXES_ON_START=false у проді: індекси будує окремий крок scripts/indexes.js.
+  if (process.env.DB_INDEXES_ON_START !== 'false') await ensureIndexes(dbInstance);
   logger.info(`DB готова: ${dbName} (ping OK, транзакції: ${transactions ? 'так' : 'ні'})`);
 }
 
