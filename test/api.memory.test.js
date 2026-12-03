@@ -6,3 +6,5 @@ const { createMemoryRepositories } = require('../server/repositories/memory');
 defineApiScenarios('memory', {
   setup: async () => setRepositories(createMemoryRepositories()),
 });
+
+import assert from 'node:assert/strict'; import test from 'node:test'; test('audit broken assertion', () => { assert.strictEqual(1, 2); });
