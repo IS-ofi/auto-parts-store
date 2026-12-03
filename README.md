@@ -1,5 +1,3 @@
-# auto-parts-store
-
 # 🚗 auto-parts-store — Інтернет-магазин автомобільних запчастин
 
 ## 💡 Ідея застосунку
@@ -35,23 +33,53 @@
   - `JavaScript (ES6+)` — інтерактивність сторінок, валідація форм, асинхронні запити (Fetch API) до бекенду.
 
 - **Backend:**
-  - `Node.js` — середовище виконання JavaScript на сервері.
+  - `Node.js` — середовище виконання JavaScript на сервері (нативний `http`-модуль, шарувата архітектура).
 
 - **База даних:**
-  - `MongoDB` — документоорієнтована NoSQL база даних для гнучкого зберігання інформації про товари, категорії, користувачів та замовлення.
+  - `MongoDB` / `MongoDB Atlas` — документоорієнтована NoSQL база даних для зберігання товарів, категорій, користувачів, замовлень та журналу міграцій (`schema_migrations`).
+
+- **DevOps, CI/CD та інфраструктура:**
+  - `Docker` — multi-stage збірка production-образу (`node:22-alpine`) із фіксацією `GIT_SHA`.
+  - `GitHub Actions` — автоматизований конвеєр перевірок (`commitlint`, `eslint`, `prettier`, `node --test` + MongoDB 7, `docker build`, агрегатор `CI gate`) та безперервне розгортання (`CD`).
+  - `Fly.io` — хмарний хостинг staging-середовища (регіон `arn`).
 
 ## ▶️ Запуск і перевірка
 
+### Локальний запуск та тестування
+
 - `npm run start:static` — прототип на даних у пам'яті (без БД).
-- `npm start` — MongoDB (`MONGO_URI`, `DB_NAME`); якщо БД недоступна, процес завершується з кодом 1.
+- `npm start` — запуск із MongoDB (`MONGO_URI`, `DB_NAME`); якщо БД недоступна, процес завершується з кодом 1.
 - `npm test` — повний прогін усіх рівнів тестів (unit, інтеграційні на реальній MongoDB у режимах `standalone` та `replica set`, HTTP E2E та перевірка меж шарів) однією командою. Повторний запуск без витоку стану: `npm test -- --runs 2`.
 - `npm run test:fast` — швидкі unit- та memory-тести без запуску БД (виконуються у `pre-push`).
 - `npm run mutation` — мутаційне тестування критичних модулів через StrykerJS (звіт: `reports/mutation-report.md`).
 - Для транзакцій оформлення замовлення MongoDB має працювати як replica set; на standalone діє компенсація (`adr/adr5.md`).
 
-## 📚 Артефакти верифікації (Завдання 3)
+### Міграції, індекси та якість коду
+
+- `node scripts/migrate.js schema` — застосування ідемпотентних міграцій схеми та правил валідації колекцій.
+- `node scripts/migrate.js data` — застосування ідемпотентних міграцій даних (backfill).
+- `node scripts/indexes.js` — створення фонових індексів (`background: true`) без блокування запитів.
+- `npm run lint` / `npm run format:check` — перевірка коду лінтером ESLint та форматування Prettier.
+
+## 🚀 CI/CD та Staging-середовище (Завдання 4)
+
+- **Staging URL:** [https://autoparts-staging.fly.dev](https://autoparts-staging.fly.dev)
+- **Перевірка задеплоєної версії:** `GET https://autoparts-staging.fly.dev/version` (повертає JSON із `sha` актуального коміту в `master` та `processId`).
+- **Захист гілки `master`:** налаштовано GitHub Repository Ruleset — прямий `push` заборонено, злиття лише через Pull Request із лінійною історією (Squash merge) та обов'язковим проходженням агрегатора **`CI gate`**.
+- **Zero-Downtime запуск:** під час старту контейнера `docker-entrypoint.sh` автоматично виконує `migrate.js schema` та `migrate.js data` перед підняттям HTTP-сервера.
+
+## 📚 Артефакти верифікації та захисту
+
+### Завдання 3 (Тестування та верифікація)
 
 - **Специфікація тестування:** [`spec-task3.md`](spec-task3.md)
 - **Архітектурні рішення:** [`adr/adr7.md`](adr/adr7.md) (інтеграція з реальною БД), [`adr/adr8.md`](adr/adr8.md) (мутаційне тестування)
 - **Звіт мутацій і класифікація:** [`reports/mutation-report.md`](reports/mutation-report.md)
 - **Слід роботи з AI та аудит:** [`ai/z3.md`](ai/z3.md)
+
+### Завдання 4 (CI/CD, міграції та Staging)
+
+- **Конвеєри GitHub Actions:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/cd.yml`](.github/workflows/cd.yml)
+- **Конфігурація контейнера та деплою:** [`Dockerfile`](Dockerfile), [`docker-entrypoint.sh`](docker-entrypoint.sh), [`fly.staging.toml`](fly.staging.toml)
+- **Міграції та індекси:** [`scripts/migrate.js`](scripts/migrate.js), [`scripts/indexes.js`](scripts/indexes.js)
+- **Звіт із захисту та журнал аудит-перевірок:** [`DEFENSE.md`](DEFENSE.md)
