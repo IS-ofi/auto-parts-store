@@ -1,0 +1,1 @@
+npx --yes -p @commitlint/cli@19 commitlint --config commitlint.config.cjs --edit "$1"
