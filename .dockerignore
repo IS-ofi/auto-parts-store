@@ -1,0 +1,10 @@
+node_modules
+.git
+.github
+test
+reports
+coverage
+.stryker-tmp
+adr
+ai
+docs

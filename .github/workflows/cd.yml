@@ -1,0 +1,43 @@
+name: CD (staging)
+
+# Деплой лише після зеленого CI на master. Раннер має єдиний секрет — токен деплою (без БД, без SSH).
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://autoparts-staging.fly.dev
+    env:
+      SHA: ${{ github.event.workflow_run.head_sha }}
+      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      - uses: superfly/flyctl-actions/setup-flyctl@1.5
+      - name: Deploy (blue-green, image built remotely)
+        run: flyctl deploy --config fly.staging.toml --remote-only --strategy bluegreen --build-arg GIT_SHA="$SHA"
+      - name: Verify /version returns the deployed SHA
+        run: |
+          for i in $(seq 1 20); do
+            got=$(curl -fsS https://autoparts-staging.fly.dev/version | sed -n 's/.*"sha":"\([^"]*\)".*/\1/p') || true
+            echo "attempt $i: $got"
+            if [ "$got" = "$SHA" ]; then exit 0; fi
+            sleep 6
+          done
+          echo "staging does not serve $SHA" >&2
+          exit 1
