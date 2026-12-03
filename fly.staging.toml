@@ -1,4 +1,5 @@
 app = "autoparts-staging"
+
 primary_region = "arn"
 
 [build]
