@@ -55,3 +55,5 @@
 - **Архітектурні рішення:** [`adr/adr7.md`](adr/adr7.md) (інтеграція з реальною БД), [`adr/adr8.md`](adr/adr8.md) (мутаційне тестування)
 - **Звіт мутацій і класифікація:** [`reports/mutation-report.md`](reports/mutation-report.md)
 - **Слід роботи з AI та аудит:** [`ai/z3.md`](ai/z3.md)
+
+<!-- audit commitlint -->
