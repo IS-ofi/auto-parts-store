@@ -3,3 +3,9 @@
 reports/mutation/
 reports/stryker-incremental.json
 coverage/
+# Local editor settings
+.vscode/
+
+# Heavy mutation reports
+reports/mutation/*.html
+reports/mutation/*.json
