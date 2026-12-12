@@ -9,3 +9,9 @@ coverage/
 # Heavy mutation reports
 reports/mutation/*.html
 reports/mutation/*.json
+reports/prof/
+reports/server-*.log
+reports/diag-*.json
+reports/mongo-*.json
+reports/*.json
+reports/*.txt

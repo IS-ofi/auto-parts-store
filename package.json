@@ -23,7 +23,13 @@
     "db:migrate:schema": "node scripts/migrate.js schema",
     "db:migrate:data": "node scripts/migrate.js data",
     "db:indexes": "node scripts/indexes.js",
-    "db:seed": "node scripts/seed-mongo.js"
+    "db:seed": "node scripts/seed-mongo.js",
+    "perf:seed": "node scripts/perf/seed-bulk.js",
+    "perf:load": "node scripts/perf/load.js",
+    "perf:compare": "node scripts/perf/compare.js",
+    "perf:profile": "node scripts/perf/profile.js",
+    "perf:explain": "node scripts/perf/explain.js",
+    "db:start": "start \"MongoDB\" \"D:\\2_kurs\\1сем\\mongoDB\\mongodb-win32-x86_64-windows-8.2.2\\bin\\mongod.exe\" --dbpath \"D:\\2_kurs\\1сем\\mongoDB\\data\""
   },
   "repository": {
     "type": "git",
