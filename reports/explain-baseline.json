@@ -1,0 +1,173 @@
+{
+  "collections": {
+    "products": {
+      "documents": 40002,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        }
+      ]
+    },
+    "orders": {
+      "documents": 100413,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "userId_1_createdAt_-1",
+          "key": {
+            "userId": 1,
+            "createdAt": -1
+          }
+        },
+        {
+          "name": "userId_1_idempotencyKey_1",
+          "key": {
+            "userId": 1,
+            "idempotencyKey": 1
+          }
+        }
+      ]
+    },
+    "carts": {
+      "documents": 484,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "userId_1",
+          "key": {
+            "userId": 1
+          }
+        }
+      ]
+    },
+    "wishlists": {
+      "documents": 195,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "userId_1",
+          "key": {
+            "userId": 1
+          }
+        }
+      ]
+    },
+    "users": {
+      "documents": 1,
+      "indexes": [
+        {
+          "name": "_id_",
+          "key": {
+            "_id": 1
+          }
+        },
+        {
+          "name": "email_1",
+          "key": {
+            "email": 1
+          }
+        }
+      ]
+    }
+  },
+  "queries": [
+    {
+      "name": "products.list (весь каталог)",
+      "usedBy": "GET /api/products",
+      "plan": "COLLSCAN",
+      "nReturned": 40002,
+      "keysExamined": 0,
+      "docsExamined": 40002,
+      "executionTimeMillis": 26,
+      "examinedPerReturned": 1
+    },
+    {
+      "name": "products.findByIds",
+      "usedBy": "orderService.placeOrder",
+      "plan": "FETCH <- IXSCAN(_id_)",
+      "nReturned": 0,
+      "keysExamined": 1,
+      "docsExamined": 0,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": null
+    },
+    {
+      "name": "products: умовне списання залишку",
+      "usedBy": "orderRepository.place (stockFilter)",
+      "plan": "FETCH <- IXSCAN(_id_)",
+      "nReturned": 0,
+      "keysExamined": 0,
+      "docsExamined": 0,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": null
+    },
+    {
+      "name": "orders.listByUserId",
+      "usedBy": "GET /api/orders",
+      "plan": "FETCH <- IXSCAN(userId_1_createdAt_-1)",
+      "nReturned": 50,
+      "keysExamined": 50,
+      "docsExamined": 50,
+      "executionTimeMillis": 1,
+      "examinedPerReturned": 1
+    },
+    {
+      "name": "orders: перевірка ідемпотентності",
+      "usedBy": "orderRepository.place",
+      "plan": "FETCH <- IXSCAN(userId_1_createdAt_-1)",
+      "nReturned": 0,
+      "keysExamined": 50,
+      "docsExamined": 50,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": null
+    },
+    {
+      "name": "carts.getByUserId",
+      "usedBy": "GET /api/cart",
+      "plan": "EXPRESS_IXSCAN(userId_1)",
+      "nReturned": 0,
+      "keysExamined": 0,
+      "docsExamined": 0,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": null
+    },
+    {
+      "name": "wishlists.getByUserId",
+      "usedBy": "GET /api/wishlist",
+      "plan": "EXPRESS_IXSCAN(userId_1)",
+      "nReturned": 1,
+      "keysExamined": 1,
+      "docsExamined": 1,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": 1
+    },
+    {
+      "name": "users.findByEmail",
+      "usedBy": "POST /api/auth/login",
+      "plan": "EXPRESS_IXSCAN(email_1)",
+      "nReturned": 0,
+      "keysExamined": 0,
+      "docsExamined": 0,
+      "executionTimeMillis": 0,
+      "examinedPerReturned": null
+    }
+  ]
+}
