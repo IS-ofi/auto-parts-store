@@ -34,6 +34,7 @@
 5. Бібліотека packages/catalog: написана TypeScript strict, ядро без bare-імпортів, node:http/fs/net, process.env, виходу за межі src/ (npm run lib:check); залежності — порти; тести ядра без БД.
 6. Зовнішня поведінка API не змінилась: npm run test:fast, lint, format:check, build зелені; test/architecture.test.js проходить.
 7. after порівнюється з baseline за тих самих параметрів (perf:compare).
+   8.Базовий замір: catalog-list p95 = 6808.46 ± 502.08 мс (агрегований p95 = 7200.14 мс). Ціль після виносу та оптимізації модуля каталогу: знизити p95 для catalog-list до менше 500 мс.
 
 ## Out of scope
 
