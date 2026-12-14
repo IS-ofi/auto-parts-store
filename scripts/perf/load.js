@@ -212,6 +212,13 @@ async function oneRun(scenarios, seconds) {
     runs,
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  const bad = runs.filter(
+    (r) => r.total.count === 0 || r.total.errors / (r.total.count + r.total.errors) > 0.01
+  );
+  if (bad.length) {
+    console.error(`✗ недійсний прогін: ${bad.length} з ${RUNS} порожні або з >1% помилок`);
+    process.exit(1);
+  }
   fs.writeFileSync(OUT, JSON.stringify(report, null, 2) + '\n');
   console.log('\nAGGREGATE (mean ± std по прогонах)');
   for (const [k, v] of Object.entries(agg)) {
