@@ -1,7 +1,7 @@
 {
   "collections": {
     "products": {
-      "documents": 40002,
+      "documents": 20002,
       "indexes": [
         {
           "name": "_id_",
@@ -12,7 +12,7 @@
       ]
     },
     "orders": {
-      "documents": 100674,
+      "documents": 51541,
       "indexes": [
         {
           "name": "_id_",
@@ -37,7 +37,7 @@
       ]
     },
     "carts": {
-      "documents": 707,
+      "documents": 1011,
       "indexes": [
         {
           "name": "_id_",
@@ -54,7 +54,7 @@
       ]
     },
     "wishlists": {
-      "documents": 305,
+      "documents": 624,
       "indexes": [
         {
           "name": "_id_",
@@ -93,10 +93,10 @@
       "name": "products.list (весь каталог)",
       "usedBy": "GET /api/products",
       "plan": "COLLSCAN",
-      "nReturned": 40002,
+      "nReturned": 20002,
       "keysExamined": 0,
-      "docsExamined": 40002,
-      "executionTimeMillis": 30,
+      "docsExamined": 20002,
+      "executionTimeMillis": 12,
       "examinedPerReturned": 1
     },
     {
@@ -123,9 +123,9 @@
       "name": "orders.listByUserId",
       "usedBy": "GET /api/orders",
       "plan": "FETCH <- IXSCAN(userId_1_createdAt_-1)",
-      "nReturned": 51,
-      "keysExamined": 51,
-      "docsExamined": 51,
+      "nReturned": 26,
+      "keysExamined": 26,
+      "docsExamined": 26,
       "executionTimeMillis": 0,
       "examinedPerReturned": 1
     },
@@ -134,8 +134,8 @@
       "usedBy": "orderRepository.place",
       "plan": "FETCH <- IXSCAN(userId_1_createdAt_-1)",
       "nReturned": 0,
-      "keysExamined": 51,
-      "docsExamined": 51,
+      "keysExamined": 26,
+      "docsExamined": 26,
       "executionTimeMillis": 0,
       "examinedPerReturned": null
     },
@@ -166,7 +166,7 @@
       "nReturned": 0,
       "keysExamined": 0,
       "docsExamined": 0,
-      "executionTimeMillis": 0,
+      "executionTimeMillis": 13,
       "examinedPerReturned": null
     }
   ]
