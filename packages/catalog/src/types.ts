@@ -15,3 +15,15 @@ export interface ProductInput {
 }
 
 export type ProductPatch = Partial<ProductInput>;
+
+/** Запит сторінки: значення приходять з query-рядка, тож типу `unknown` — перевіряє ядро. */
+export interface ListQuery {
+  readonly limit?: unknown;
+  readonly cursor?: unknown;
+}
+
+export interface ProductPage {
+  readonly items: Product[];
+  /** Непрозорий курсор наступної сторінки; `null` — остання сторінка. */
+  readonly nextCursor: string | null;
+}

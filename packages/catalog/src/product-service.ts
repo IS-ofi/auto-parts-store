@@ -1,5 +1,9 @@
 import type { ErrorFactory, ProductsRepository, Validator } from './ports.ts';
-import type { Product, ProductPatch } from './types.ts';
+import type { ListQuery, Product, ProductId, ProductPage, ProductPatch } from './types.ts';
+
+export const DEFAULT_LIMIT = 50;
+export const MAX_LIMIT = 200;
+const CURSOR_PREFIX = 'v1:'; // версія формату курсора; клієнт лише повертає його назад
 
 export interface CatalogDeps {
   readonly products: ProductsRepository;
@@ -8,7 +12,7 @@ export interface CatalogDeps {
 }
 
 export interface ProductService {
-  list(): Promise<Product[]>;
+  list(query?: ListQuery): Promise<ProductPage>;
   create(body: unknown): Promise<Product>;
   update(rawId: unknown, body: unknown): Promise<Product>;
   remove(rawId: unknown): Promise<void>;
@@ -18,8 +22,41 @@ export interface ProductService {
 export function createProductService(deps: CatalogDeps): ProductService {
   const { products, errors, validator: v } = deps;
 
+  function parseLimit(raw: unknown): number {
+    if (raw === undefined || raw === null || raw === '') return DEFAULT_LIMIT;
+    const limit = v.positiveInt(raw, 'limit');
+    if (limit > MAX_LIMIT)
+      throw errors.validation(`Поле limit має бути не більшим за ${MAX_LIMIT}`);
+    return limit;
+  }
+
+  function parseCursor(raw: unknown): ProductId | undefined {
+    if (raw === undefined || raw === null || raw === '') return undefined;
+    if (typeof raw !== 'string') throw errors.validation('Некоректний cursor');
+    let decoded: string;
+    try {
+      decoded = decodeURIComponent(raw);
+    } catch {
+      throw errors.validation('Некоректний cursor');
+    }
+    if (!decoded.startsWith(CURSOR_PREFIX)) throw errors.validation('Некоректний cursor');
+    return v.id(decoded.slice(CURSOR_PREFIX.length), 'cursor');
+  }
+
   return {
-    list: () => products.list(),
+    async list(query = {}) {
+      const limit = parseLimit(query.limit);
+      const afterId = parseCursor(query.cursor);
+      // Беремо на один більше: так без зайвого COUNT відомо, чи є наступна сторінка.
+      const rows = await products.findPage(afterId, limit + 1);
+      const items = rows.slice(0, limit);
+      const last = items[items.length - 1];
+      return {
+        items,
+        nextCursor:
+          rows.length > limit && last ? encodeURIComponent(CURSOR_PREFIX + last.id) : null,
+      };
+    },
 
     async create(body) {
       v.object(body);
