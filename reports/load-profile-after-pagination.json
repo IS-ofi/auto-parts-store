@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "date": "2026-12-16T14:15:17.652Z",
+    "sha": "0eae190",
+    "node": "v24.11.1",
+    "base": "http://localhost:3000/",
+    "concurrency": 20,
+    "duration_s": 20,
+    "warmup_s": 5,
+    "runs": 3,
+    "model": "closed-loop (можливий coordinated omission)"
+  },
+  "aggregate": {
+    "p50": {
+      "mean": 22.65,
+      "std": 1.1,
+      "min": 21.09,
+      "max": 23.43
+    },
+    "p95": {
+      "mean": 66.6,
+      "std": 2.78,
+      "min": 62.66,
+      "max": 68.59
+    },
+    "p99": {
+      "mean": 76.73,
+      "std": 3.23,
+      "min": 72.49,
+      "max": 80.33
+    },
+    "rps": {
+      "mean": 602,
+      "std": 32.35,
+      "min": 578.85,
+      "max": 647.75
+    }
+  },
+  "byScenario": {
+    "catalog-list": {
+      "p50_mean": 21.71,
+      "p95_mean": 30.08,
+      "p95_std": 1.55,
+      "p99_mean": 35.09,
+      "rps_mean": 214.03,
+      "errors_total": 0
+    },
+    "cart-get": {
+      "p50_mean": 20.84,
+      "p95_mean": 29.11,
+      "p95_std": 1.15,
+      "p99_mean": 34.34,
+      "rps_mean": 90.33,
+      "errors_total": 0
+    },
+    "cart-add": {
+      "p50_mean": 52.58,
+      "p95_mean": 65.24,
+      "p95_std": 2,
+      "p99_mean": 73.03,
+      "rps_mean": 90.3,
+      "errors_total": 0
+    },
+    "wishlist-get": {
+      "p50_mean": 20.84,
+      "p95_mean": 29.12,
+      "p95_std": 1.56,
+      "p99_mean": 34.64,
+      "rps_mean": 29.75,
+      "errors_total": 0
+    },
+    "wishlist-toggle": {
+      "p50_mean": 63.22,
+      "p95_mean": 77.49,
+      "p95_std": 2.99,
+      "p99_mean": 84.17,
+      "rps_mean": 30.23,
+      "errors_total": 0
+    },
+    "order-place": {
+      "p50_mean": 63.61,
+      "p95_mean": 78.04,
+      "p95_std": 3.49,
+      "p99_mean": 88.05,
+      "rps_mean": 57.57,
+      "errors_total": 121
+    },
+    "orders-list": {
+      "p50_mean": 21.5,
+      "p95_mean": 29.97,
+      "p95_std": 1.59,
+      "p99_mean": 34.97,
+      "rps_mean": 89.78,
+      "errors_total": 0
+    }
+  },
+  "runs": [
+    {
+      "total": {
+        "count": 12955,
+        "errors": 42,
+        "rps": 647.75,
+        "mean": 30.68,
+        "p50": 21.09,
+        "p95": 62.66,
+        "p99": 72.49,
+        "max": 135.68
+      },
+      "scenarios": {
+        "catalog-list": {
+          "count": 4621,
+          "errors": 0,
+          "rps": 231.05,
+          "mean": 20.69,
+          "p50": 19.82,
+          "p95": 28.06,
+          "p99": 33.53,
+          "max": 45.71,
+          "statuses": {
+            "200": 4621
+          }
+        },
+        "cart-get": {
+          "count": 1922,
+          "errors": 0,
+          "rps": 96.1,
+          "mean": 19.98,
+          "p50": 19.1,
+          "p95": 27.52,
+          "p99": 33.3,
+          "max": 45.23,
+          "statuses": {
+            "200": 1922
+          }
+        },
+        "cart-add": {
+          "count": 1942,
+          "errors": 0,
+          "rps": 97.1,
+          "mean": 49.74,
+          "p50": 48.25,
+          "p95": 62.45,
+          "p99": 71.77,
+          "max": 84.38,
+          "statuses": {
+            "200": 1942
+          }
+        },
+        "wishlist-get": {
+          "count": 622,
+          "errors": 0,
+          "rps": 31.1,
+          "mean": 19.77,
+          "p50": 18.86,
+          "p95": 27.06,
+          "p99": 33.91,
+          "max": 46.01,
+          "statuses": {
+            "200": 622
+          }
+        },
+        "wishlist-toggle": {
+          "count": 680,
+          "errors": 0,
+          "rps": 34,
+          "mean": 59.77,
+          "p50": 58.27,
+          "p95": 73.39,
+          "p99": 82.34,
+          "max": 125.99,
+          "statuses": {
+            "200": 680
+          }
+        },
+        "order-place": {
+          "count": 1246,
+          "errors": 42,
+          "rps": 62.3,
+          "mean": 59.89,
+          "p50": 58.35,
+          "p95": 73.41,
+          "p99": 83.32,
+          "max": 135.68,
+          "statuses": {
+            "201": 1246,
+            "409": 42
+          }
+        },
+        "orders-list": {
+          "count": 1922,
+          "errors": 0,
+          "rps": 96.1,
+          "mean": 20.46,
+          "p50": 19.54,
+          "p95": 27.72,
+          "p99": 33.05,
+          "max": 43.27,
+          "statuses": {
+            "200": 1922
+          }
+        }
+      }
+    },
+    {
+      "total": {
+        "count": 11577,
+        "errors": 35,
+        "rps": 578.85,
+        "mean": 34.35,
+        "p50": 23.43,
+        "p95": 68.59,
+        "p99": 77.36,
+        "max": 87.99
+      },
+      "scenarios": {
+        "catalog-list": {
+          "count": 4086,
+          "errors": 0,
+          "rps": 204.3,
+          "mean": 23.16,
+          "p50": 22.62,
+          "p95": 30.36,
+          "p99": 34.9,
+          "max": 38.24,
+          "statuses": {
+            "200": 4086
+          }
+        },
+        "cart-get": {
+          "count": 1749,
+          "errors": 0,
+          "rps": 87.45,
+          "mean": 22.34,
+          "p50": 21.74,
+          "p95": 30.22,
+          "p99": 34.18,
+          "max": 37.38,
+          "statuses": {
+            "200": 1749
+          }
+        },
+        "cart-add": {
+          "count": 1776,
+          "errors": 0,
+          "rps": 88.8,
+          "mean": 55.66,
+          "p50": 54.89,
+          "p95": 66.29,
+          "p99": 70.39,
+          "max": 77.27,
+          "statuses": {
+            "200": 1776
+          }
+        },
+        "wishlist-get": {
+          "count": 582,
+          "errors": 0,
+          "rps": 29.1,
+          "mean": 22.47,
+          "p50": 21.85,
+          "p95": 30.84,
+          "p99": 34.94,
+          "max": 36.24,
+          "statuses": {
+            "200": 582
+          }
+        },
+        "wishlist-toggle": {
+          "count": 578,
+          "errors": 0,
+          "rps": 28.9,
+          "mean": 67.12,
+          "p50": 65.95,
+          "p95": 78.63,
+          "p99": 82.61,
+          "max": 86.63,
+          "statuses": {
+            "200": 578
+          }
+        },
+        "order-place": {
+          "count": 1094,
+          "errors": 35,
+          "rps": 54.7,
+          "mean": 67.47,
+          "p50": 66.4,
+          "p95": 78.87,
+          "p99": 85.27,
+          "max": 87.99,
+          "statuses": {
+            "201": 1094,
+            "409": 35
+          }
+        },
+        "orders-list": {
+          "count": 1712,
+          "errors": 0,
+          "rps": 85.6,
+          "mean": 23.06,
+          "p50": 22.48,
+          "p95": 30.97,
+          "p99": 35,
+          "max": 37.4,
+          "statuses": {
+            "200": 1712
+          }
+        }
+      }
+    },
+    {
+      "total": {
+        "count": 11588,
+        "errors": 44,
+        "rps": 579.4,
+        "mean": 34.29,
+        "p50": 23.42,
+        "p95": 68.54,
+        "p99": 80.33,
+        "max": 188.02
+      },
+      "scenarios": {
+        "catalog-list": {
+          "count": 4135,
+          "errors": 0,
+          "rps": 206.75,
+          "mean": 23.47,
+          "p50": 22.68,
+          "p95": 31.83,
+          "p99": 36.85,
+          "max": 109.8,
+          "statuses": {
+            "200": 4135
+          }
+        },
+        "cart-get": {
+          "count": 1749,
+          "errors": 0,
+          "rps": 87.45,
+          "mean": 22.34,
+          "p50": 21.69,
+          "p95": 29.59,
+          "p99": 35.55,
+          "max": 101.73,
+          "statuses": {
+            "200": 1749
+          }
+        },
+        "cart-add": {
+          "count": 1700,
+          "errors": 0,
+          "rps": 85,
+          "mean": 55.8,
+          "p50": 54.6,
+          "p95": 66.99,
+          "p99": 76.93,
+          "max": 188.02,
+          "statuses": {
+            "200": 1700
+          }
+        },
+        "wishlist-get": {
+          "count": 581,
+          "errors": 0,
+          "rps": 29.05,
+          "mean": 22.33,
+          "p50": 21.8,
+          "p95": 29.47,
+          "p99": 35.08,
+          "max": 38.38,
+          "statuses": {
+            "200": 581
+          }
+        },
+        "wishlist-toggle": {
+          "count": 556,
+          "errors": 0,
+          "rps": 27.8,
+          "mean": 66.62,
+          "p50": 65.45,
+          "p95": 80.44,
+          "p99": 87.57,
+          "max": 100.56,
+          "statuses": {
+            "200": 556
+          }
+        },
+        "order-place": {
+          "count": 1114,
+          "errors": 44,
+          "rps": 55.7,
+          "mean": 67.99,
+          "p50": 66.07,
+          "p95": 81.84,
+          "p99": 95.56,
+          "max": 152.16,
+          "statuses": {
+            "201": 1114,
+            "409": 44
+          }
+        },
+        "orders-list": {
+          "count": 1753,
+          "errors": 0,
+          "rps": 87.65,
+          "mean": 23.15,
+          "p50": 22.48,
+          "p95": 31.22,
+          "p99": 36.86,
+          "max": 69.18,
+          "statuses": {
+            "200": 1753
+          }
+        }
+      }
+    }
+  ]
+}
