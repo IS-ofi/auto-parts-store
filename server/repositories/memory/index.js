@@ -35,10 +35,15 @@ function createMemoryRepositories(seed = {}) {
     },
 
     products: {
-      list: () =>
+      findPage: (afterId, limit) =>
         op(
-          'products.list',
-          () => [...products.values()].map(withId),
+          'products.findPage',
+          () =>
+            [...products.keys()]
+              .sort()
+              .filter((id) => afterId === undefined || id > afterId)
+              .slice(0, limit)
+              .map((id) => withId(products.get(id))),
           (rows) => ({ count: rows.length })
         ),
       findById: (id) => op('products.findById', () => withId(products.get(id))),

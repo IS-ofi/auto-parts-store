@@ -15,11 +15,15 @@ function runsFromArgs() {
 
 function runTestProcess(env) {
   return new Promise((resolve) => {
-    const child = spawn(process.execPath, ['--test', 'test/**/*.test.js'], {
-      cwd: ROOT,
-      env,
-      stdio: 'inherit',
-    });
+    const child = spawn(
+      process.execPath,
+      ['--test', 'test/**/*.test.js', 'packages/**/test/*.test.ts'],
+      {
+        cwd: ROOT,
+        env,
+        stdio: 'inherit',
+      }
+    );
     child.on('close', (code) => resolve(code ?? 1));
   });
 }

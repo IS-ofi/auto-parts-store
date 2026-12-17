@@ -10,10 +10,10 @@
     "lint": "eslint . --max-warnings 0",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write \"**/*.{js,json,html,css,md}\"",
-    "build": "node scripts/build-check.js",
+    "build": "node scripts/build-check.js && npm run lib:check && npm run typecheck:lib",
     "test": "node scripts/test-all.js",
-    "test:fast": "node --test \"test/unit/*.test.js\" test/api.memory.test.js test/architecture.test.js test/smoke.test.js test/static.test.js",
-    "test:coverage": "node --test --experimental-test-coverage \"test/unit/*.test.js\" test/api.memory.test.js test/architecture.test.js test/smoke.test.js test/static.test.js",
+    "test:fast": "node --test \"test/unit/*.test.js\" test/api.memory.test.js test/architecture.test.js test/smoke.test.js test/static.test.js \"packages/**/test/*.test.ts\"",
+    "test:coverage": "node --test --experimental-test-coverage \"test/unit/*.test.js\" test/api.memory.test.js test/architecture.test.js test/smoke.test.js test/static.test.js \"packages/**/test/*.test.ts\"",
     "test:unit": "node --test \"test/unit/*.test.js\"",
     "test:integration": "node --test \"test/integration/*.test.js\"",
     "test:e2e": "node --test \"test/e2e/*.test.js\"",
@@ -23,7 +23,14 @@
     "db:migrate:schema": "node scripts/migrate.js schema",
     "db:migrate:data": "node scripts/migrate.js data",
     "db:indexes": "node scripts/indexes.js",
-    "db:seed": "node scripts/seed-mongo.js"
+    "db:seed": "node scripts/seed-mongo.js",
+    "perf:seed": "node scripts/perf/seed-bulk.js",
+    "perf:load": "node scripts/perf/load.js",
+    "perf:compare": "node scripts/perf/compare.js",
+    "perf:profile": "node scripts/perf/profile.js",
+    "perf:explain": "node scripts/perf/explain.js",
+    "lib:check": "node scripts/check-lib-deps.js packages/catalog",
+    "typecheck:lib": "tsc -p packages/catalog/tsconfig.json"
   },
   "repository": {
     "type": "git",
@@ -40,13 +47,15 @@
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@stryker-mutator/core": "^9.0.0",
+    "@types/node": "^22.0.0",
     "eslint": "^10.11.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.6",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "mongodb-memory-server": "^11.3.0",
-    "prettier": "^3.9.9"
+    "prettier": "^3.9.9",
+    "typescript": "^5.9.2"
   },
   "lint-staged": {
     "*.{js,mjs}": [

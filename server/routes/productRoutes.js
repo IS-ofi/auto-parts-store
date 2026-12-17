@@ -5,9 +5,17 @@ const productRoutes = [
   {
     method: 'GET',
     path: '/api/products',
-    handler: async (_req, res) => {
-      const data = await products.list();
-      sendJson(res, 200, { success: true, count: data.length, data });
+    handler: async (_req, res, { query }) => {
+      const page = await products.list({
+        limit: query.get('limit') ?? undefined,
+        cursor: query.get('cursor') ?? undefined,
+      });
+      sendJson(res, 200, {
+        success: true,
+        count: page.items.length,
+        data: page.items,
+        nextCursor: page.nextCursor,
+      });
     },
   },
   {

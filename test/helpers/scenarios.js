@@ -36,10 +36,20 @@ function defineApiScenarios(label, { setup, teardown }) {
       assert.equal(res.status, 201);
       return res.json.data;
     };
-    const stockOf = async (id) => {
-      const res = await api('GET', '/api/products');
-      return res.json.data.find((p) => p._id === id).stock;
+    // Каталог віддає сторінки: повний список = обхід за nextCursor.
+    const listAll = async (limit = 200) => {
+      const all = [];
+      let cursor = null;
+      do {
+        const qs = `?limit=${limit}${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`;
+        const res = await api('GET', `/api/products${qs}`);
+        assert.equal(res.status, 200);
+        all.push(...res.json.data);
+        cursor = res.json.nextCursor;
+      } while (cursor);
+      return all;
     };
+    const stockOf = async (id) => (await listAll()).find((p) => p._id === id).stock;
 
     it('health і невідомий маршрут', async () => {
       assert.equal((await api('GET', '/api/health')).status, 200);
@@ -99,11 +109,37 @@ function defineApiScenarios(label, { setup, teardown }) {
       assert.equal(upd.status, 200);
       assert.equal(upd.json.data.price, 300);
 
-      const list = await api('GET', '/api/products');
-      assert.ok(list.json.data.some((p) => p._id === created._id && p.price === 300));
+      assert.ok((await listAll()).some((p) => p._id === created._id && p.price === 300));
 
       assert.equal((await api('DELETE', `/api/products/${created._id}`)).status, 200);
       assert.equal((await api('DELETE', `/api/products/${created._id}`)).status, 404);
+    });
+
+    it('каталог: сторінки за курсором без пропусків і повторів, валідація limit/cursor', async () => {
+      const created = [];
+      for (let i = 0; i < 5; i++) created.push(await createProduct(`Пагінація ${unique()}`, 10, 1));
+
+      const first = await api('GET', '/api/products?limit=2');
+      assert.equal(first.status, 200);
+      assert.equal(first.json.count, 2);
+      assert.equal(typeof first.json.nextCursor, 'string');
+
+      const ids = (await listAll(2)).map((p) => p._id);
+      assert.equal(new Set(ids).size, ids.length, 'повторів немає');
+      assert.deepEqual(ids, [...ids].sort(), 'порядок за зростанням id');
+      for (const p of created) assert.ok(ids.includes(p._id), 'пропусків немає');
+
+      assert.ok(
+        (await api('GET', '/api/products')).json.count <= 50,
+        'за замовчуванням не більше 50'
+      );
+      assert.equal((await api('GET', '/api/products?limit=200')).json.nextCursor, null);
+
+      for (const bad of ['limit=0', 'limit=201', 'limit=abc', 'cursor=@@@', 'cursor=v1%3Axyz']) {
+        const res = await api('GET', `/api/products?${bad}`);
+        assert.equal(res.status, 400, bad);
+        assert.equal(res.json.code, 'VALIDATION_ERROR');
+      }
     });
 
     it('кошик і обране', async () => {

@@ -9,6 +9,7 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY package.json ./
 COPY server ./server
+COPY packages ./packages
 COPY scripts/migrate.js scripts/indexes.js scripts/seed-mongo.js ./scripts/
 COPY --chmod=755 docker-entrypoint.sh ./
 # SHA задеплоєного коміту: його віддає GET /version

@@ -6,11 +6,17 @@ const products = () => getDb().collection('products');
 
 function createProductRepository() {
   return {
-    list: () =>
+    // Keyset-сторінка за індексом _id: без OFFSET і без читання всієї колекції.
+    findPage: (afterId, limit) =>
       logged(
         'DB',
-        'products.list',
-        async () => (await products().find({}).toArray()).map(withId),
+        'products.findPage',
+        async () => {
+          const filter = afterId ? { _id: { $gt: new ObjectId(afterId) } } : {};
+          return (await products().find(filter).sort({ _id: 1 }).limit(limit).toArray()).map(
+            withId
+          );
+        },
         (rows) => ({ count: rows.length })
       ),
     findById: (id) =>

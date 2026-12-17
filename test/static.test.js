@@ -30,7 +30,7 @@ describe('прототип на статичних даних і збої схо
     });
     setRepositories({
       products: {
-        list: async () => {
+        findPage: async () => {
           throw failing;
         },
       },
